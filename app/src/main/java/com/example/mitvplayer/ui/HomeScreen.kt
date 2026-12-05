@@ -309,7 +309,7 @@ private fun HeroTile(
         )
         if (hero == null) {
             Text(
-                "Cargando lo nuevo…",
+                if (vm.noContent) "Sin contenido por ahora" else "Cargando lo nuevo…",
                 color = TextSecondary,
                 fontSize = 13.sp,
                 modifier = Modifier
