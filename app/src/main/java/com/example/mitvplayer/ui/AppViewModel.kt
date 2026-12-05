@@ -229,7 +229,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         fetch = { force, progress -> repo.liveCatalog(force, progress) },
         favorites = { repo.library?.favLive },
         recents = { repo.library?.recentLive },
-        hideAdult = { parental.locked }
+        hideAdult = { parental.locked },
+        beforeRetry = { repo.forgetContentSearch() }
     )
 
     /** La radio son las categorías de En vivo cuyo nombre dice "radio". */
@@ -240,7 +241,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         favorites = { repo.library?.favLive },
         recents = { repo.library?.recentLive },
         categoryFilter = { it.name.contains("radio", ignoreCase = true) },
-        hideAdult = { parental.locked }
+        hideAdult = { parental.locked },
+        beforeRetry = { repo.forgetContentSearch() }
     )
 
     val movies = BrowseState<Movie>(
@@ -249,7 +251,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         fetch = { force, progress -> repo.movieCatalog(force, progress) },
         favorites = { repo.library?.favMovies },
         recents = { repo.library?.recentMovies },
-        hideAdult = { parental.locked }
+        hideAdult = { parental.locked },
+        beforeRetry = { repo.forgetContentSearch() }
     )
 
     val series = BrowseState<SeriesItem>(
@@ -258,10 +261,25 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         fetch = { force, progress -> repo.seriesCatalog(force, progress) },
         favorites = { repo.library?.favSeries },
         recents = { repo.library?.recentSeries },
-        hideAdult = { parental.locked }
+        hideAdult = { parental.locked },
+        beforeRetry = { repo.forgetContentSearch() }
     )
 
     // ----------------------------------------------------------- pantalla múltiple
+
+    /** Las tres listas ya llegaron y ninguna trajo nada (sin error): el servidor no mandó contenido a esta cuenta. */
+    val noContent: Boolean
+        get() = live.arrivedEmpty && movies.arrivedEmpty && series.arrivedEmpty
+
+    /** "Reintentar" del aviso de que no llegó contenido: se vuelven a pedir las tres listas. */
+    fun retryContent() {
+        repo.forgetContentSearch()
+        live.retry()
+        movies.retry()
+        series.retry()
+    }
+
+    // ----------------------------------------------------------- pantalla múltiple (diseño)
 
     /** Índice del diseño elegido en [MultiLayouts]; null = aún no se elige. */
     var multiLayout by mutableStateOf<Int?>(null)

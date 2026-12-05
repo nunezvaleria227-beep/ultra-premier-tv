@@ -219,7 +219,21 @@ fun HomeScreen(vm: AppViewModel) {
             if (mine.isNotEmpty()) {
                 PosterRow("Mi lista", null, mine, vm) { picked = it }
             }
-            if (movies.isEmpty() && seriesItems.isEmpty()) {
+            if (vm.noContent) {
+                // Entró, pero el servidor no mandó nada: se dice claro y se puede volver a pedir sin salir de la app.
+                Column(
+                    Modifier.padding(start = 36.dp, top = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "El servidor no mandó canales, películas ni series para tu cuenta.\n" +
+                            "Pulsa Reintentar: la app lo vuelve a pedir y prueba otras formas de conectarse.",
+                        color = TextSecondary,
+                        fontSize = 13.sp
+                    )
+                    TvButton(text = "Reintentar", onClick = { vm.retryContent() })
+                }
+            } else if (movies.isEmpty() && seriesItems.isEmpty()) {
                 Text(
                     text = if (vm.movies.loading || vm.series.loading) "Cargando tu contenido…" else "Aún no hay películas ni series.",
                     color = TextSecondary,
