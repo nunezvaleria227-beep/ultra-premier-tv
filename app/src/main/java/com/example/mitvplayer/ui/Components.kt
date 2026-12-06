@@ -92,6 +92,8 @@ fun FocusCard(
     background: Color = PanelColor,
     focusedBackground: Color = PanelFocusedColor,
     onLongClick: (() -> Unit)? = null,
+    /** Brillo azul alrededor al enfocar. En filas anchas de listas largas se quita: pesa al bajar rápido. */
+    glow: Boolean = true,
     content: @Composable BoxScope.(focused: Boolean) -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -114,7 +116,7 @@ fun FocusCard(
                 scaleX = scale.value
                 scaleY = scale.value
                 // brillo azul alrededor de lo que está enfocado
-                shadowElevation = if (focused) 16.dp.toPx() else 0f
+                shadowElevation = if (glow && focused) 16.dp.toPx() else 0f
                 ambientShadowColor = AccentColor
                 spotShadowColor = AccentLight
                 this.shape = shape
@@ -505,8 +507,11 @@ fun ChannelLogo(icon: String?, name: String, size: Dp = 48.dp) {
         if (icon == null) {
             Text(text = name.take(1).uppercase(), color = TextSecondary)
         } else {
+            // Sin fundido: en la lista de canales aparecen muchos logos a la vez al bajar.
+            val context = LocalContext.current
+            val request = remember(icon) { ImageRequest.Builder(context).data(icon).crossfade(false).build() }
             AsyncImage(
-                model = icon,
+                model = request,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

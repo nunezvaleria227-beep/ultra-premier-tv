@@ -334,7 +334,11 @@ private fun ChannelRow(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val epg by produceState<List<EpgEntry>?>(null, channel.id) { value = vm.epgFor(channel.id) }
+    val epg by produceState<List<EpgEntry>?>(null, channel.id) {
+        // Bajar rápido por la lista no pide la guía de cada canal que solo pasa por la pantalla.
+        delay(GUIDE_ROW_DELAY_MS)
+        value = vm.epgFor(channel.id)
+    }
     val nowSec = System.currentTimeMillis() / 1000
     val current = epg?.firstOrNull { nowSec >= it.start && nowSec < it.end }
     val progress = current?.let { ((nowSec - it.start).toFloat() / (it.end - it.start).coerceAtLeast(1)).coerceIn(0f, 1f) } ?: 0f
@@ -352,7 +356,8 @@ private fun ChannelRow(
         scaleOnFocus = 1.02f,
         selected = playing,
         background = Color(0x0FFFFFFF),
-        focusedBackground = AccentColor.copy(alpha = 0.22f)
+        focusedBackground = AccentColor.copy(alpha = 0.22f),
+        glow = false
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
@@ -557,3 +562,6 @@ private fun PreviewPane(
         }
     }
 }
+
+/** Espera antes de pedir la guía de una fila (si se sigue bajando, no se pide). */
+private const val GUIDE_ROW_DELAY_MS = 250L
