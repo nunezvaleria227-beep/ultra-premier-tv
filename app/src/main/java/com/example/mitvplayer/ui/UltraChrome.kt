@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -232,14 +233,21 @@ fun SlantButton(
 @Composable
 fun SlantChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(if (focused) 1.06f else 1f, label = "chip")
-    val shape = SlantShape(5.dp)
+    // Escala y brillo se aplican al dibujar: la animación no vuelve a armar la pastilla en cada cuadro.
+    val scale = animateFloatAsState(if (focused) 1.06f else 1f, label = "chip")
+    val shape = remember { SlantShape(5.dp) }
     Box(
         modifier = modifier
             .onFocusChanged { focused = it.isFocused }
-            .scale(scale)
-            .shadow(if (focused || selected) 8.dp else 0.dp, shape, ambientColor = AccentColor, spotColor = AccentColor)
-            .clip(shape)
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+                shadowElevation = if (focused || selected) 8.dp.toPx() else 0f
+                ambientShadowColor = AccentColor
+                spotShadowColor = AccentColor
+                this.shape = shape
+                clip = true
+            }
             .then(
                 when {
                     focused -> Modifier.background(Color.White)
@@ -247,8 +255,8 @@ fun SlantChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Mo
                     else -> Modifier.background(Color(0x12FFFFFF))
                 }
             )
-            .border(if (focused || selected) 0.dp else 0.5.dp, if (focused || selected) Color.Transparent else GlassBorder, shape)
-            .clickable(onClick = onClick)
+            .then(if (focused || selected) Modifier else Modifier.border(0.5.dp, GlassBorder, shape))
+            .clickable(interactionSource = null, indication = null, onClick = onClick)
             .height(24.dp)
             .padding(horizontal = 13.dp),
         contentAlignment = Alignment.Center

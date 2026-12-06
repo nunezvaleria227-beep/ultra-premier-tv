@@ -262,7 +262,13 @@ class PlayerActivity : ComponentActivity() {
         httpFactory = dataSourceFactory
 
         val exo = ExoPlayer.Builder(this, AudioSupport.renderersFactory(this))
-            .setLoadControl(com.example.mitvplayer.FastStart.loadControl())
+            .setLoadControl(
+                if (items.getOrNull(index)?.isLive == false) {
+                    com.example.mitvplayer.FastStart.vodLoadControl()
+                } else {
+                    com.example.mitvplayer.FastStart.loadControl()
+                }
+            )
             .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(this, dataSourceFactory)))
             .build()
         exo.addListener(listener)
