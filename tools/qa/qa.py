@@ -822,6 +822,7 @@ def main():
         memory()
         demo_expiry()
         no_content()
+        home_free()
     final()
 
 
