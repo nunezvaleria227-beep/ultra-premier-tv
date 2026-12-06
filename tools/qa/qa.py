@@ -83,7 +83,7 @@ def dump(quiet=False):
                 m = re.match(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", n.get("bounds", ""))
                 if m:
                     out.append({"text": n.get("text", ""), "desc": n.get("content-desc", ""), "cls": n.get("class", ""),
-                                "box": tuple(map(int, m.groups()))})
+                                "box": tuple(map(int, m.groups())), "focused": n.get("focused") == "true"})
             return out
         if not quiet:
             print("[dump falló] " + res.strip()[:160], flush=True)
@@ -99,6 +99,21 @@ def texts(nodes):
                 seen.add(t)
                 out.append(t)
     return out
+
+
+def focused_label(nodes=None):
+    """Texto de lo que tiene el foco (o de lo que hay dentro de ese recuadro)."""
+    nodes = dump(quiet=True) if nodes is None else nodes
+    for n in nodes:
+        if n.get("focused"):
+            own = (n["text"] or n["desc"]).strip()
+            if own:
+                return own
+            x1, y1, x2, y2 = n["box"]
+            inside = [(m["text"] or m["desc"]).strip() for m in nodes
+                      if m is not n and m["box"][0] >= x1 and m["box"][1] >= y1 and m["box"][2] <= x2 and m["box"][3] <= y2]
+            return " / ".join(t for t in inside if t)[:90] or "(sin texto)"
+    return None
 
 
 def find(nodes, labels, exact=False):
@@ -708,6 +723,55 @@ def no_content():
     log("OK" if ok else "FALLO", f"Reintentar después de que vuelve el contenido: {got or 'no volvió a pedir las listas'}")
 
 
+@step("inicio: moverse libre después de entrar")
+def home_free():
+    """Recién entrando (con las listas todavía cargando) se puede subir a las pestañas y bajar a las filas, y
+    cuando terminan de llegar las listas el foco NO se regresa solo a «Ver ahora»."""
+    sh(f"am force-stop {PKG}")
+    sh(f"pm clear {PKG}")
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    mock("/__activate?user=demo")
+    t0 = now_dev()
+    start_app()
+    wait_qa(r"^NAV Login", t0, timeout=40)
+    time.sleep(2.5)
+    t0 = now_dev()
+    if not enter_credentials("demo", "demo"):
+        log("FALLO", "Inicio libre: no encontré los campos de entrada")
+        return
+    t_home, _ = wait_qa(r"^NAV Home", t0, timeout=60)
+    if not t_home:
+        log("FALLO", "Inicio libre: no entró")
+        return
+    time.sleep(1.0)
+    path = [f"al entrar: {focused_label()}"]
+    for key, name in ((UP, "▲"), (RIGHT, "▶"), (DOWN, "▼"), (DOWN, "▼")):
+        keys(key, wait=0.7)
+        path.append(f"{name} {focused_label()}")
+    before = focused_label()
+    # Que terminen de llegar las listas mientras se está en otra parte del inicio.
+    end = time.time() + 150
+    while time.time() < end:
+        if sum(1 for _, l in qa_lines(t0) if re.match(r"CATALOGO (LIVE|MOVIES|SERIES) [1-9]", l)) >= 3:
+            break
+        time.sleep(2)
+    time.sleep(3)
+    after = focused_label()
+    moves = []
+    for key, name in ((DOWN, "▼"), (DOWN, "▼"), (DOWN, "▼"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (RIGHT, "▶"), (DOWN, "▼")):
+        keys(key, wait=0.8)
+        moves.append(f"{name} {focused_label()}")
+    shot("inicio_libre")
+    log("INFO", "Inicio libre, recién entrando: " + " · ".join(str(p) for p in path)[:400])
+    log("INFO", "Inicio libre, con las listas ya cargadas: " + " · ".join(moves)[:500])
+    log("INFO", "Inicio libre: " + " | ".join(m for _, m in qa_lines(t0) if m.startswith("INICIO foco")))
+    stayed = before == after
+    log("OK" if stayed else "FALLO",
+        f"Inicio libre: al terminar de cargar las listas el foco {'se quedó donde estaba' if stayed else 'se movió solo'} ({before} → {after})")
+    distinct = len(set(m.split(' ', 1)[1] for m in moves))
+    log("OK" if distinct >= 4 else "FALLO", f"Inicio libre: el foco recorrió {distinct} lugares distintos con ▲▼▶")
+
+
 def final():
     lines = qa_lines(0)
     with open(os.path.join(OUT, "qa-marcas.txt"), "w") as f:
@@ -730,6 +794,11 @@ def final():
 
 def main():
     prepare()
+    solo = os.environ.get("QA_SOLO") or (open("tools/qa/solo.txt").read().strip() if os.path.exists("tools/qa/solo.txt") else "")
+    if solo == "inicio":
+        home_free()
+        final()
+        return
     if login():
         early_movies()
         wait_catalogs()

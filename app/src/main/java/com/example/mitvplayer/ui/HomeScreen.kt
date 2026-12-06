@@ -89,6 +89,8 @@ fun HomeScreen(vm: AppViewModel) {
     val playFR = remember { FocusRequester() }
     var playFocused by remember { mutableStateOf(false) }
     var confirmExit by remember { mutableStateOf(false) }
+    /** Algo del inicio (pestañas, mosaicos o filas) tiene el foco: la persona ya se está moviendo. */
+    var homeFocused by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         vm.live.ensureLoaded()
@@ -134,11 +136,14 @@ fun HomeScreen(vm: AppViewModel) {
     val liveList = if (liveRecent.isNotEmpty()) liveRecent else liveAll.take(300)
     val liveChannel = liveList.firstOrNull()
 
-    // Al entrar, el foco va a "Ver ahora".
+    // Al entrar, el foco va a "Ver ahora". Cuando terminan de llegar las listas solo se pone ahí si nada tiene el
+    // foco (por ejemplo, si estaba en "Actualizar", que desaparece): si la persona ya se está moviendo por las
+    // pestañas, los mosaicos o las filas, se le deja donde está y no se le regresa arriba.
     LaunchedEffect(featured != null) {
         withFrameNanos { }
         withFrameNanos { }
-        playFR.tryRequestFocus()
+        if (!homeFocused) playFR.tryRequestFocus()
+        com.example.mitvplayer.QaProbe.log("INICIO foco ${if (homeFocused) "se deja donde está" else "a Ver ahora"} (listas ${if (featured != null) "listas" else "cargando"})")
     }
 
     BackHandler {
@@ -150,7 +155,7 @@ fun HomeScreen(vm: AppViewModel) {
         }
     }
 
-    AppBackground(dim = 0.55f) {
+    AppBackground(dim = 0.55f, modifier = Modifier.onFocusChanged { homeFocused = it.hasFocus }) {
         Box(
             Modifier
                 .fillMaxSize()
