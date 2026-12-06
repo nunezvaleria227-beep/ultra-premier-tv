@@ -1,0 +1,159 @@
+{
+ "navs": [
+  {
+   "seccion": "movies",
+   "ms": 6504,
+   "peor_trabon_ms": 250
+  },
+  {
+   "seccion": "live",
+   "ms": 56,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "movies",
+   "ms": 198,
+   "peor_trabon_ms": 186
+  },
+  {
+   "seccion": "series",
+   "ms": 128,
+   "peor_trabon_ms": 126
+  },
+  {
+   "seccion": "live",
+   "ms": null,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "movies",
+   "ms": 74,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "series",
+   "ms": 78,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "live",
+   "ms": null,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "movies",
+   "ms": 72,
+   "peor_trabon_ms": 121
+  },
+  {
+   "seccion": "series",
+   "ms": 71,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "movies",
+   "ms": 72,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "series",
+   "ms": 75,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "live",
+   "ms": 108,
+   "peor_trabon_ms": 104
+  },
+  {
+   "seccion": "movies",
+   "ms": 126,
+   "peor_trabon_ms": 137
+  },
+  {
+   "seccion": "live",
+   "ms": 80,
+   "peor_trabon_ms": 0
+  },
+  {
+   "seccion": "live",
+   "ms": 86,
+   "peor_trabon_ms": 239
+  }
+ ],
+ "moves": [
+  {
+   "seccion": "live",
+   "accion": "cambiar categorías",
+   "trabones": 5,
+   "peor_ms": 128,
+   "total_ms": 557
+  },
+  {
+   "seccion": "live",
+   "accion": "bajar por la lista",
+   "trabones": 23,
+   "peor_ms": 223,
+   "total_ms": 2874
+  },
+  {
+   "seccion": "movies",
+   "accion": "cambiar categorías",
+   "trabones": 6,
+   "peor_ms": 207,
+   "total_ms": 858
+  },
+  {
+   "seccion": "movies",
+   "accion": "bajar por la lista",
+   "trabones": 1,
+   "peor_ms": 113,
+   "total_ms": 113
+  },
+  {
+   "seccion": "series",
+   "accion": "cambiar categorías",
+   "trabones": 12,
+   "peor_ms": 301,
+   "total_ms": 1933
+  },
+  {
+   "seccion": "series",
+   "accion": "bajar por la lista",
+   "trabones": 3,
+   "peor_ms": 201,
+   "total_ms": 406
+  },
+  {
+   "seccion": "movies",
+   "accion": "cambiar categorías",
+   "trabones": 3,
+   "peor_ms": 123,
+   "total_ms": 332
+  },
+  {
+   "seccion": "movies",
+   "accion": "bajar por la lista",
+   "trabones": 0,
+   "peor_ms": 0,
+   "total_ms": 0
+  },
+  {
+   "seccion": "series",
+   "accion": "cambiar categorías",
+   "trabones": 9,
+   "peor_ms": 269,
+   "total_ms": 1460
+  },
+  {
+   "seccion": "series",
+   "accion": "bajar por la lista",
+   "trabones": 2,
+   "peor_ms": 146,
+   "total_ms": 252
+  }
+ ],
+ "crashes": 0,
+ "anrs": 0,
+ "fails": 4
+}

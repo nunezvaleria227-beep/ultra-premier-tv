@@ -1,0 +1,354 @@
+36832 INICIO pid=3653
+39548 LAG 2702 ms :: 86% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 4% BinderProxy.transactNative:-2 < BinderProxy.transact:540 || 0% Memory.peekShortArray:-2 < DirectByteBuffer.getUnchecked:484 ... LoginScreenKt$SlantField$5.invoke:1264 < LoginScreenKt$LoginScreen$1.invoke:1017 < ThemeKt.AppBackground:446
+39563 NAV Login dibujada
+39682 LAG 149 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+39824 LAG 133 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+50254 NAV Home dibujada
+50271 INICIO foco a Ver ahora (listas cargando)
+51148 LAG 858 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+51247 LAG 110 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+52085 RESCATE LIVE: llega contenido con okhttp/4.12.0 en 10.0.2.2:8880 (antes UltraPremierTV/1.0)
+53639 CATALOGO LIVE 22000 elementos, 452 categorías en 3424 ms
+53845 LAG 191 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+54013 LAG 160 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+54347 LAG 126 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+55170 ABRIR Movies
+55448 NAV Movies dibujada en 278 ms
+55468 CATALOGO SERIES 28000 elementos, 602 categorías en 5252 ms
+55477 LAG 250 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+61331 CATALOGO MOVIES 130000 elementos, 1402 categorías en 11115 ms
+61581 LAG 245 ms :: 12% Modifier$Node.<init>:1 < FillElement.create:3 || 12% TransparentObserverMutableSnapshot.getId:1 < SnapshotKt.readable:3 ... ComponentsKt$$ExternalSyntheticLambda11.invoke:15 || 12% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+61674 LISTO películas (130000 elementos, 1405 filas) a 6504 ms de abrir Movies
+61729 LAG 161 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+61894 LAG 156 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+62094 LAG 130 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+63755 ABRIR Home
+63896 LAG 118 ms :: 25% LookaheadAlignmentLines.<init>:1 < LayoutNodeLayoutDelegate$MeasurePassDelegate.<init>:26 || 25% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% DrawResult.<init>:1 < UiApplier.<init>:78
+64061 NAV Home dibujada en 306 ms
+64149 INICIO foco a Ver ahora (listas listas)
+64153 LAG 268 ms :: 90% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 9% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335
+64472 LAG 257 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+64621 LAG 135 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+70663 ABRIR Live
+70719 NAV Live dibujada en 56 ms
+70719 LISTO TV en vivo (22000 canales, 454 filas) a 56 ms de abrir Live
+72784 LAG 109 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+75144 LAG 116 ms :: 33% ArrayList$Itr.next:859 < AbstractList.equals:546 || 33% DecimalFormatSymbols.maybeStripMarkers:742 < DecimalFormatSymbols.initialize:687 ... FormatKt.formatHm:21 < LiveScreenKt$LiveScreen$5.invoke:1076 || 33% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335
+76079 LAG 100 ms :: 50% GlobalSnapshot.dispose:1 < SnapshotKt.takeNewGlobalSnapshot:46 || 50% UiApplier.get:1 < SnapshotKt.currentSnapshot:3
+77214 LAG 128 ms :: 100% ContinuationImpl.getContext:1 < DispatchedContinuation.<init>:13
+78415 LAG 104 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+81329 LAG 132 ms :: 50% Lambda.<init>:1 < Latch$await$2$2.<init>:1 || 50% MutatorMutex$mutateWith$2.<init>:1 < MutatorMutex$mutateWith$2.create:12
+81470 LAG 107 ms :: 100% Paint.nGetRunAdvance:-2 < Paint.getRunAdvance:2923 ... MainActivity.dispatchKeyEvent:59
+81804 LAG 127 ms :: 100% MeasuredText$Builder.<init>:193 < MeasuredParagraph.buildForStaticLayout:401 ... MainActivity.dispatchKeyEvent:59
+82093 LAG 130 ms :: 100% Matrix.translate-impl:1 < GraphicsLayerOwnerLayer.getMatrix-sQKQjiQ:46 ... MainActivity.dispatchKeyEvent:59
+82222 LAG 103 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+82397 LAG 144 ms :: 100% RenderNode.nCreate:-2 < RenderNode.<init>:227 ... MainActivity.dispatchKeyEvent:59
+82690 LAG 115 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+82845 LAG 108 ms :: 100% Modifier.then:1 < ColorKt.graphicsLayer-Ap8cVGQ$default:82 ... LiveScreenKt$ChannelRow$1.invoke:239 < LiveScreenKt$LiveScreen$5$1$6$3$1$invoke$lambda$4$lambda$3$$inlined$itemsIndexed$default$3.invoke:639 < MainActivity.dispatchKeyEvent:59
+83326 LAG 103 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+83633 LAG 124 ms :: 33% Trace.traceCounter:163 < ViewRootImpl.enqueueInputEvent:7988 || 33% LayoutNode.get_children$ui_release:1 < WeakCache.dispatchHierarchy:140 ... MainActivity.dispatchKeyEvent:59 || 33% NodeChain.runAttachLifecycle:31 < LayoutNode.onReuse:100 ... MainActivity.dispatchKeyEvent:59
+84209 LAG 115 ms :: 100% ArrayList.add:467 < ComposerImpl.startRestartGroup:121 ... LiveScreenKt$ChannelRow$1.invoke:475 < LiveScreenKt$LiveScreen$5$1$6$3$1$invoke$lambda$4$lambda$3$$inlined$itemsIndexed$default$3.invoke:639
+84353 LAG 129 ms :: 50% IntStack.<init>:1 < SlotWriter.<init>:55 ... MainActivity.dispatchKeyEvent:59 || 50% MutableVector.<init>:1 < FocusTraversalKt.findActiveFocusNode:40 ... MainActivity.dispatchKeyEvent:59
+84529 LAG 123 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+86455 LAG 101 ms :: 100% AndroidParagraphIntrinsics$resolveTypeface$1.<init>:0 < AndroidParagraphIntrinsics.<init>:38
+86884 LAG 131 ms :: 50% FontFamilyResolverImpl.resolve:1 < FontFamilyResolverImpl.resolve-DPcqOEQ:25 ... MainActivity.dispatchKeyEvent:59 || 50% DispatchedContinuation.<init>:1 < -Contexts.intercepted:39
+87293 LAG 223 ms :: 25% ArrayList.get:436 < LazyListMeasuredItem.<init>:62 ... MainActivity.dispatchKeyEvent:59 || 25% UiApplier.get:1 < ParcelableSnapshotMutableState.<init>:13 || 25% SnapshotKt$emptyLambda$1.invoke:1 < SnapshotKt.takeNewGlobalSnapshot:11
+87386 LAG 106 ms :: 100% AnchoredGroupPath.access$hasAux:1 < SlotReader.aux:1 ... LiveScreenKt$ChannelRow$1.invoke:264 < LiveScreenKt$LiveScreen$5$1$6$3$1$invoke$lambda$4$lambda$3$$inlined$itemsIndexed$default$3.invoke:639 < MainActivity.dispatchKeyEvent:59
+87573 LAG 133 ms :: 50% Snapshot.getInvalid$runtime_release:1 < Snapshot.<init>:10 || 50% RenderNode.nCreate:-2 < RenderNode.<init>:227
+87987 LAG 151 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+88216 LAG 111 ms :: 100% Object.hashCode:115 < DepthSortedSet$DepthComparator$1.compare:53 ... MainActivity.dispatchKeyEvent:59
+88774 LAG 128 ms :: 50% Matrix.translate-impl:1 < GraphicsLayerOwnerLayer.getMatrix-sQKQjiQ:324 || 50% SpanStyle.<init>:0 < AndroidParagraphIntrinsics.<init>:252 ... MainActivity.dispatchKeyEvent:59
+88940 LAG 123 ms :: 50% LayoutNodeKt.requireOwner:1 < LayoutModifierNodeCoordinator.performDraw:11 || 50% SnapshotStateObserver$ObservedScopeMap.recordRead:136 < Recomposer$effectJob$1$1.invoke:358 ... MainActivity.dispatchKeyEvent:59
+89475 LAG 107 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+93227 ABRIR Movies
+93421 LAG 186 ms :: 57% Object.wait:-2 < Object.wait:442 ... LiveScreenKt$LiveScreen$lambda$21$lambda$20$$inlined$onDispose$1.dispose:108 || 14% Object.hashCode:115 < PersistentHashMap.get:4 || 14% Object.wait:-2 < Object.wait:442
+93425 NAV Movies dibujada en 198 ms
+93425 LISTO películas (130000 elementos, 1405 filas) a 198 ms de abrir Movies
+95430 ABRIR MovieDetails
+95525 NAV MovieDetails dibujada en 95 ms
+95735 LAG 207 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+96260 LAG 156 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+96390 ABRIR MovieDetails
+96431 NAV MovieDetails dibujada en 41 ms
+96557 LAG 118 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+96751 LAG 117 ms :: 100% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335
+97259 ABRIR MovieDetails
+97339 NAV MovieDetails dibujada en 80 ms
+97495 LAG 142 ms :: 100% Intrinsics.checkNotNull:0 < BufferedChannel.tryResumeReceiver:15
+98148 ABRIR MovieDetails
+98177 NAV MovieDetails dibujada en 29 ms
+98310 LAG 118 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+98976 ABRIR MovieDetails
+99017 NAV MovieDetails dibujada en 41 ms
+99868 ABRIR MovieDetails
+99981 NAV MovieDetails dibujada en 113 ms
+102916 LAG 113 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+105421 ABRIR MovieDetails
+105486 NAV MovieDetails dibujada en 65 ms
+106854 ABRIR SeriesList
+106980 NAV SeriesList dibujada en 126 ms
+106982 LISTO series (28000 elementos, 605 filas) a 128 ms de abrir SeriesList
+106987 LAG 126 ms :: 75% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% NodeChain.has-H91voCI$ui_release:1 < NodeCoordinator.getParentData:7
+108710 ABRIR SeriesDetails
+108783 NAV SeriesDetails dibujada en 72 ms
+109030 LAG 134 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+109278 LAG 122 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+109935 LAG 274 ms :: 50% HardwareRenderer.nCreateProxy:-2 < HardwareRenderer.<init>:161 || 33% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 8% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+110083 LAG 152 ms :: 75% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% DirectByteBuffer.get:221 < ICUBinary.readHeader:581
+110193 LAG 110 ms :: 50% HardwareRenderer.nDestroyHardwareResources:-2 < HardwareRenderer.clearContent:517 || 50% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456
+110337 LAG 106 ms :: 100% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335
+111073 LAG 229 ms :: 50% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456 || 33% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 16% Parcel.nativeReadString16:-2 < Parcel.readString16NoHelper:2459
+111336 LAG 301 ms :: 50% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 12% WindowInsets.getInsets:204 < WindowInsets.getStableInsets:629
+111495 LAG 154 ms :: 50% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 50% Parcel.nativeReadString16:-2 < Parcel.readString16NoHelper:2459
+112009 LAG 102 ms :: 50% HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:185 || 50% CloseGuard.get:148 < SurfaceControl.<init>:255
+112188 LAG 114 ms :: 100% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475
+114099 LAG 135 ms :: 33% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 33% HardwareRenderer.nLoadSystemProperties:-2 < HardwareRenderer.loadSystemProperties:768 || 33% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456
+115895 LAG 105 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+116098 LAG 201 ms :: 75% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456
+118068 LAG 100 ms :: 100% TextView.getCompoundPaddingLeft:2637 < TextView.onMeasure:9365
+294745 LAG 350 ms :: 85% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 14% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+294975 LAG 152 ms :: 80% Object.wait:-2 < Object.wait:442 ... PlayerActivity.onStop:63 || 20% HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:185
+295841 ABRIR Movies
+295915 NAV Movies dibujada en 74 ms
+295915 LISTO películas (130000 elementos, 1405 filas) a 74 ms de abrir Movies
+297552 ABRIR MovieDetails
+297667 NAV MovieDetails dibujada en 115 ms
+297795 LAG 123 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+298394 ABRIR MovieDetails
+298427 NAV MovieDetails dibujada en 33 ms
+299224 ABRIR MovieDetails
+299261 NAV MovieDetails dibujada en 37 ms
+300056 ABRIR MovieDetails
+300092 NAV MovieDetails dibujada en 36 ms
+300215 LAG 107 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+300906 ABRIR MovieDetails
+300948 NAV MovieDetails dibujada en 42 ms
+301035 LAG 102 ms :: 100% SnapshotKt.readable:1 < ParcelableSnapshotMutableState.getValue:3
+301841 ABRIR MovieDetails
+301890 NAV MovieDetails dibujada en 49 ms
+306492 ABRIR MovieDetails
+306530 NAV MovieDetails dibujada en 38 ms
+306675 LAG 129 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+307917 ABRIR SeriesList
+307995 NAV SeriesList dibujada en 78 ms
+307995 LISTO series (28000 elementos, 605 filas) a 78 ms de abrir SeriesList
+309494 ABRIR SeriesDetails
+309576 NAV SeriesDetails dibujada en 82 ms
+309653 LAG 125 ms :: 50% Paint.nGetTextAdvances:-2 < Paint.measureText:2211 || 50% Unsafe.unpark:-2 < LockSupport.unpark:156
+309888 LAG 156 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+310345 LAG 145 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+310713 LAG 158 ms :: 83% HardwareRenderer.nLoadSystemProperties:-2 < HardwareRenderer.loadSystemProperties:768 || 16% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+312554 LAG 137 ms :: 50% HardwareRenderer.nLoadSystemProperties:-2 < HardwareRenderer.loadSystemProperties:768 || 50% Parcel.nativeReadString16:-2 < Parcel.readString16NoHelper:2459
+312653 LAG 105 ms :: 100% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475
+314504 LAG 219 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 16% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 16% RecyclerView.onDraw:1 < View.draw:22350
+314772 LAG 269 ms :: 87% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 12% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+314917 LAG 146 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+316225 LAG 146 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+319355 LAG 106 ms :: 100% Parcel.nativeReadString8:-2 < Parcel.readString8NoHelper:2454
+495187 LAG 360 ms :: 77% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 11% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 11% LookaheadCapablePlaceable.captureRulers:1 < NodeCoordinator.placeSelf-MLgxB_4:64
+495598 LAG 336 ms :: 50% Object.wait:-2 < Object.wait:442 || 40% Object.wait:-2 < Object.wait:442 ... PlayerActivity.onStop:63 || 10% HardwareRenderer.nDestroyHardwareResources:-2 < HardwareRenderer.clearContent:517
+496223 ABRIR Movies
+496295 NAV Movies dibujada en 72 ms
+496295 LISTO películas (130000 elementos, 1405 filas) a 72 ms de abrir Movies
+496532 LAG 121 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+498017 ABRIR Home
+498093 NAV Home dibujada en 76 ms
+498151 INICIO foco a Ver ahora (listas listas)
+498327 LAG 160 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+499456 ABRIR SeriesList
+499527 NAV SeriesList dibujada en 71 ms
+499527 LISTO series (28000 elementos, 605 filas) a 71 ms de abrir SeriesList
+502807 ABRIR Movies
+502879 NAV Movies dibujada en 72 ms
+502879 LISTO películas (130000 elementos, 1405 filas) a 72 ms de abrir Movies
+549710 ABRIR Home
+549823 NAV Home dibujada en 113 ms
+549872 INICIO foco a Ver ahora (listas listas)
+551866 LAG 120 ms :: 50% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 25% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% SharedFlowImpl.tryEmitLocked:1 < SharedFlowImpl.tryEmit:4
+554699 ABRIR SeriesList
+554774 NAV SeriesList dibujada en 75 ms
+554774 LISTO series (28000 elementos, 605 filas) a 75 ms de abrir SeriesList
+594060 ABRIR Home
+594171 NAV Home dibujada en 111 ms
+594229 INICIO foco a Ver ahora (listas listas)
+594233 LAG 118 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+594441 LAG 131 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+595696 LAG 124 ms :: 50% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 25% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 25% Parcel.nativeWriteFloat:-2 < Parcel.writeFloat:758
+597054 ABRIR Live
+597162 NAV Live dibujada en 108 ms
+597162 LISTO TV en vivo (22000 canales, 454 filas) a 108 ms de abrir Live
+597171 LAG 104 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% ArrayList.remove:502 < ComposerImpl.end:2598
+609196 LAG 119 ms :: 33% Object.wait:-2 < Object.wait:442 ... LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:65 < MainActivity.dispatchKeyEvent:59 || 33% StringBuilder.toString:408 < AppViewModel.playLive:81 ... AppViewModel.playLive:81 < LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:91 < MainActivity.dispatchKeyEvent:59 || 33% String.getChars:780 < AbstractStringBuilder.append:449 ... AppViewModel.playLive:98 < LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:91 < MainActivity.dispatchKeyEvent:59
+617559 LAG 211 ms :: 100% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475
+617767 LAG 194 ms :: 42% Object.wait:-2 < Object.wait:442 || 42% Object.wait:-2 < Object.wait:442 ... PlayerActivity.onStop:63 || 14% HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:185
+620758 ABRIR Home
+620869 NAV Home dibujada en 111 ms
+620930 INICIO foco a Ver ahora (listas listas)
+620931 LAG 121 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+621138 LAG 140 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+622266 ABRIR Search
+622339 NAV Search dibujada en 73 ms
+633734 ABRIR Home
+633870 NAV Home dibujada en 136 ms
+633970 LAG 174 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+633974 INICIO foco a Ver ahora (listas listas)
+634195 LAG 149 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+635166 LAG 114 ms :: 33% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456 || 33% Parcel.readParcelable:3272 < WindowConfiguration.readFromParcel:239
+636351 ABRIR Settings
+636430 NAV Settings dibujada en 79 ms
+639209 ABRIR Home
+639310 NAV Home dibujada en 101 ms
+639363 INICIO foco a Ver ahora (listas listas)
+639366 LAG 108 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+639590 LAG 142 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+642859 INICIO pid=11031
+643006 LAG 140 ms :: 50% Thread.nativeCreate:-2 < Thread.start:887 ... AppViewModel$1.invokeSuspend:48 < AppViewModel.<init>:418 < MainActivity.qaOpen:3 || 50% Parcel.nativeReadString8:-2 < Parcel.readString8NoHelper:2454
+643770 LAG 762 ms :: 97% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% AnimateAsStateKt$animateValueAsState$3$1.invokeSuspend:83 < BaseContinuationImpl.resumeWith:9
+643820 NAV Login dibujada
+643907 LAG 135 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% UiApplier.get:1 < Snapshot.makeCurrent:3
+644350 NAV Home dibujada
+644368 INICIO foco a Ver ahora (listas cargando)
+645237 LAG 882 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+645344 CATALOGO LIVE 22000 elementos, 452 categorías en 1050 ms
+645344 CATALOGO SERIES 28000 elementos, 602 categorías en 1050 ms
+645345 CATALOGO MOVIES 130000 elementos, 1402 categorías en 1051 ms
+645556 LAG 315 ms :: 23% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 7% AnimationState.<init>:0 < Animatable.<init>:4 ... UltraChromeKt.SlantButton:232 < HomeScreenKt.HeroTile:2133 < HomeScreenKt$HomeScreen$7.invoke:470 || 7% ArraysKt.fill$default:2 < MutableScatterSet.initializeStorage:29
+646165 INICIO foco a Ver ahora (listas listas)
+646180 LAG 623 ms :: 96% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 3% Trace.traceEnd:215 < Choreographer.doCallbacks:807
+646366 LAG 198 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+646536 LAG 167 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+646712 ABRIR Movies
+646838 NAV Movies dibujada en 126 ms
+646838 LISTO películas (130000 elementos, 1405 filas) a 126 ms de abrir Movies
+646846 LAG 137 ms :: 25% Boolean.valueOf:150 < ImmutableBool.getValue:3 || 25% MutableSnapshot.<init>:1 < GlobalSnapshot.<init>:41 || 25% BoringLayout.draw:457 < Layout.draw:302
+646987 LAG 135 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+648945 ABRIR Home
+649157 NAV Home dibujada en 212 ms
+649159 LAG 118 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+649213 INICIO foco a Ver ahora (listas listas)
+649463 LAG 168 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+650390 ABRIR Live
+650470 NAV Live dibujada en 80 ms
+650470 LISTO TV en vivo (22000 canales, 454 filas) a 80 ms de abrir Live
+654418 INICIO pid=11305
+655263 NAV Login dibujada
+655293 LAG 750 ms :: 95% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% Placeable$PlacementScope.placeRelative$default:64 < MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded:210 || 2% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+655414 LAG 146 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+664030 NAV Home dibujada
+664035 INICIO foco a Ver ahora (listas cargando)
+665044 LAG 1003 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+665334 LAG 283 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+665841 CATALOGO LIVE 22000 elementos, 452 categorías en 1863 ms
+666023 LAG 177 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+666237 LAG 209 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+666415 LAG 113 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+667434 CATALOGO SERIES 28000 elementos, 602 categorías en 3456 ms
+667679 INICIO foco a Ver ahora (listas listas)
+667687 LAG 230 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+667880 LAG 196 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+668073 LAG 183 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+668291 LAG 226 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+668514 LAG 215 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+672789 INICIO pid=11693
+672925 LAG 124 ms :: 33% Intrinsics.checkNotNull:0 < SafeCollector.emit:31 ... BrowseState.<init>:318 < AppViewModel.<init>:168 < MainActivity.qaOpen:3 || 33% AssetManager.nativeThemeApplyStyle:-2 < AssetManager.applyStyleToTheme:1185 ... MainActivity.onCreate:32 || 33% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+673596 NAV Login dibujada
+673609 LAG 682 ms :: 94% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 2% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+686130 INICIO pid=11786
+686310 LAG 173 ms :: 25% AnchoredGroupPath.mutableIntStateOf:3 < LazyListScrollPosition.<init>:9 ... BrowseState.<init>:103 < AppViewModel.<init>:168 < MainActivity.qaOpen:3 || 25% SynchronizedLazyImpl.getValue:10 < MiTvApp.getRepository:3 ... MiTvApp.getRepository:3 < AppViewModel.<init>:16 < MainActivity.qaOpen:3 || 25% LifecycleRegistry.handleLifecycleEvent:1 < ReportFragment$Companion.dispatch$lifecycle_runtime_release:27
+687000 LAG 687 ms :: 97% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+687015 NAV Login dibujada
+687133 LAG 121 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+699139 NAV Home dibujada
+699155 INICIO foco a Ver ahora (listas cargando)
+700154 LAG 991 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+700477 LAG 317 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+701321 CATALOGO LIVE 22000 elementos, 452 categorías en 2225 ms
+701516 LAG 189 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+701736 LAG 209 ms :: 71% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 14% VelocityKt.Offset:1 < Matrix.map-impl:29 || 14% AccessibilityNodeInfoCompat$AccessibilityActionCompat.<init>:2 < AndroidComposeViewAccessibilityDelegateCompat$ComposeAccessibilityNodeProvider.createAccessibilityNodeInfo:1413
+701924 LAG 195 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+702069 LAG 141 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+702852 CATALOGO SERIES 28000 elementos, 602 categorías en 3756 ms
+703094 LAG 218 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+703281 INICIO foco a Ver ahora (listas listas)
+703421 LAG 321 ms :: 93% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 6% Log.println_native:-2 < Log.i:179 ... HomeScreenKt$HomeScreen$3$1.invokeSuspend:198
+703574 LAG 171 ms :: 83% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 16% ArraysKt.fill$default:2 < MutableScatterSet.initializeStorage:29
+708092 INICIO pid=11993
+708854 LAG 684 ms :: 92% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 5% BinderProxy.transactNative:-2 < BinderProxy.transact:540 || 2% CombinedContext.get:1 < CancellableContinuationImpl.installParentHandle:5
+708915 NAV Login dibujada
+725370 LAG 169 ms :: 20% Typeface.nativeCreateFromArray:-2 < Typeface.access$700:72 || 20% Constraints.equals-impl0:0 < Placeable.setMeasurementConstraints-BRTryo0:3 || 20% BaseCanvas.nDrawPath:-2 < BaseCanvas.drawPath:327
+725383 NAV Home dibujada
+725396 INICIO foco a Ver ahora (listas cargando)
+726082 LAG 689 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+726242 CATALOGO LIVE 22000 elementos, 452 categorías en 1028 ms
+726242 CATALOGO SERIES 28000 elementos, 602 categorías en 1028 ms
+726246 LAG 168 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+726502 LAG 249 ms :: 14% UiApplier.getCanvas:1 < LayoutNodeDrawScope.drawContent:5 || 14% NodeCoordinator.setMeasureResult$ui_release:1 < LayoutModifierNodeCoordinator.measure-BRTryo0:15 || 14% NodeCoordinator.setMeasureResult$ui_release:1 < InnerNodeCoordinator.measure-BRTryo0:42
+726833 LAG 329 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+727014 INICIO foco a Ver ahora (listas listas)
+727279 LAG 442 ms :: 95% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 4% Intrinsics.areEqual:1 < Animatable.access$clampToBounds:5
+727483 LAG 218 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+732841 ABRIR Live
+732927 NAV Live dibujada en 86 ms
+732928 LISTO TV en vivo (22000 canales, 454 filas) a 86 ms de abrir Live
+733109 LAG 180 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+733253 LAG 103 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+733484 LAG 239 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+734300 CATALOGO MOVIES 130000 elementos, 1402 categorías en 9086 ms
+737106 LAG 177 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+744603 LAG 121 ms :: 33% String.getChars:780 < AbstractStringBuilder.append:449 ... AppViewModel.playLive:78 < LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:91 < MainActivity.dispatchKeyEvent:59 || 33% ArrayList$Itr.next:859 < AppViewModel.playLive:51 ... AppViewModel.playLive:51 < LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:91 < MainActivity.dispatchKeyEvent:59 || 33% StringBuilder.append:137 < RequestService.liveUrl:25 ... AppViewModel.playLive:98 < LiveScreenKt$LiveScreen$5$1$6$3$1$1$1$1$1$1.invoke:91 < MainActivity.dispatchKeyEvent:59
+744860 LAG 124 ms :: 100% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475
+744986 LAG 104 ms :: 50% HardwareRenderer.nDestroyHardwareResources:-2 < HardwareRenderer.clearContent:517 || 50% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+745189 LAG 185 ms :: 71% SurfaceControl.nativeApplyTransaction:-2 < SurfaceControl.access$500:82 || 14% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 14% BinderProxy.transactNative:-2 < BinderProxy.transact:540
+764709 LAG 259 ms :: 72% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 9% GraphicsLayerV29.discardDisplayList:1 < GraphicsLayer.discardContentIfReleasedAndHaveNoParentLayerUsages:103 || 9% HardwareRenderer.nPause:-2 < HardwareRenderer.pause:456
+764716 NAV Login dibujada
+764847 LAG 106 ms :: 50% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 50% SurfaceControl.nativeApplyTransaction:-2 < SurfaceControl.access$500:82
+770048 INICIO pid=12512
+770921 LAG 869 ms :: 84% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% ChannelKt.Channel$default:52 < ChannelFlow$collect$2.invokeSuspend:50 ... BrowseState$1.invokeSuspend:46 < BrowseState.<init>:318 < AppViewModel.<init>:168 || 2% Parcel.nativeAppendFrom:-2 < Parcel.appendFrom:590
+770946 NAV Login dibujada
+771088 LAG 130 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% Snapshot.getId:1 < SnapshotKt.takeNewGlobalSnapshot:3
+779813 NAV Home dibujada
+779819 INICIO foco a Ver ahora (listas cargando)
+780422 LAG 582 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+780710 LAG 298 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+780978 RESCATE LIVE: sin contenido después de 6 intentos
+781062 CATALOGO LIVE 0 elementos, 0 categorías en 1287 ms
+781062 CATALOGO SERIES 0 elementos, 0 categorías en 1286 ms
+781062 CATALOGO MOVIES 0 elementos, 0 categorías en 1287 ms
+791144 CATALOGO LIVE 22000 elementos, 452 categorías en 1564 ms
+791359 LAG 209 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+791567 LAG 212 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+791884 LAG 259 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+792702 CATALOGO SERIES 28000 elementos, 602 categorías en 3121 ms
+793077 INICIO foco a Ver ahora (listas listas)
+793079 LAG 303 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+793577 LAG 134 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+793832 LAG 192 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+798228 CATALOGO MOVIES 130000 elementos, 1402 categorías en 8647 ms
+798724 LAG 169 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+798871 LAG 145 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+805074 INICIO pid=12890
+805203 LAG 110 ms :: 50% SparseArray.size:280 < InsetsController.updateRequestedState:1233 || 50% Settings$Global.getInt:13652 < GraphicsEnvironment.shouldShowAngleInUseDialogBox:668
+805937 NAV Login dibujada
+805944 LAG 750 ms :: 95% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 2% Typeface.nativeCreateFromArray:-2 < Typeface.access$700:72 || 2% LoginScreenKt$LoginScreen$1.invoke:903 < ComposableLambdaImpl.invoke:19 ... LoginScreenKt$LoginScreen$1.invoke:903 < ThemeKt.AppBackground:446 < Config.AppRoot:165
+813412 LAG 135 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+814806 NAV Home dibujada
+814821 INICIO foco a Ver ahora (listas cargando)
+815867 LAG 1032 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+816256 LAG 399 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+816781 CATALOGO LIVE 22000 elementos, 452 categorías en 2018 ms
+817002 LAG 154 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+817206 LAG 243 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+817355 LAG 145 ms :: 50% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 50% SnapshotIdSet.<init>:1 < SnapshotIdSet.set:65
+817466 LAG 114 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% MutableSnapshot.getReadObserver:1 < DerivedSnapshotState.currentRecord:133
+818280 CATALOGO SERIES 28000 elementos, 602 categorías en 3518 ms
+818515 INICIO foco a Ver ahora (listas listas)
+818528 LAG 236 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+818730 LAG 203 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+818866 LAG 140 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+819049 LAG 194 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+819465 LAG 256 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+823403 CATALOGO MOVIES 130000 elementos, 1402 categorías en 8641 ms
+823750 LAG 106 ms :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% Snapshot.getId:1 < SnapshotKt.current:2
+823958 LAG 126 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+824165 LAG 112 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+855663 LAG 102 ms :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
