@@ -770,6 +770,12 @@ def home_free():
         f"Inicio libre: al terminar de cargar las listas el foco {'se quedó donde estaba' if stayed else 'se movió solo'} ({before} → {after})")
     distinct = len(set(m.split(' ', 1)[1] for m in moves))
     log("OK" if distinct >= 4 else "FALLO", f"Inicio libre: el foco recorrió {distinct} lugares distintos con ▲▼▶")
+    tabs = ("INICIO", "EN VIVO", "PELÍCULAS", "SERIES", "BUSCAR", "MÁS")
+    on_tab = lambda m: m.split(' ', 1)[1].strip() in tabs
+    # Desde las pestañas, ▼ tiene que bajar al contenido (no quedarse en la barra).
+    from_tab_down = [path[i] for i in range(1, len(path)) if path[i].startswith("▼") and on_tab(path[i - 1]) if i - 1 > 0]
+    left_tabs = any(not on_tab(p) for p in from_tab_down) or not from_tab_down
+    log("OK" if left_tabs else "FALLO", "Inicio libre: ▼ desde las pestañas baja al contenido: " + (" · ".join(from_tab_down) or "(no se probó)"))
 
 
 def final():

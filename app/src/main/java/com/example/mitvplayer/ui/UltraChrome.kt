@@ -1,5 +1,6 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,6 +89,11 @@ fun UltraTopBar(
     vm: AppViewModel,
     active: UltraTab,
     modifier: Modifier = Modifier,
+    /**
+     * A dónde va ▼ desde las pestañas. En el Inicio la barra va encima del contenido y, sin esto, ▼ no encontraba
+     * nada abajo y el foco se quedaba atrapado en las pestañas.
+     */
+    downTarget: FocusRequester? = null,
     onActive: () -> Unit = {}
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -118,7 +124,7 @@ fun UltraTopBar(
         Spacer(Modifier.width(22.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             tabs.forEach { (tab, label) ->
-                TopTab(label = label, active = tab == active) {
+                TopTab(label = label, active = tab == active, downTarget = downTarget) {
                     when {
                         tab == UltraTab.MORE -> showMore = true
                         tab == active -> onActive()
@@ -159,11 +165,12 @@ fun UltraTopBar(
 }
 
 @Composable
-private fun TopTab(label: String, active: Boolean, onClick: () -> Unit) {
+private fun TopTab(label: String, active: Boolean, downTarget: FocusRequester?, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val shape = SlantShape(6.dp)
     Box(
         modifier = Modifier
+            .then(if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .shadow(if (active || focused) 10.dp else 0.dp, shape, ambientColor = AccentColor, spotColor = AccentColor)
             .clip(shape)

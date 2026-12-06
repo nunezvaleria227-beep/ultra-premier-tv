@@ -1,5 +1,8 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -89,8 +92,10 @@ fun HomeScreen(vm: AppViewModel) {
     val playFR = remember { FocusRequester() }
     var playFocused by remember { mutableStateOf(false) }
     var confirmExit by remember { mutableStateOf(false) }
-    /** Algo del inicio (pestañas, mosaicos o filas) tiene el foco: la persona ya se está moviendo. */
+    /** Algo del inicio (pestañas, mosaicos o filas) tiene el foco. */
     var homeFocused by remember { mutableStateOf(false) }
+    /** La persona ya usó el control en el inicio: desde ahí no se le mueve el foco por su cuenta. */
+    var userMoved by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         vm.live.ensureLoaded()
@@ -136,14 +141,15 @@ fun HomeScreen(vm: AppViewModel) {
     val liveList = if (liveRecent.isNotEmpty()) liveRecent else liveAll.take(300)
     val liveChannel = liveList.firstOrNull()
 
-    // Al entrar, el foco va a "Ver ahora". Cuando terminan de llegar las listas solo se pone ahí si nada tiene el
-    // foco (por ejemplo, si estaba en "Actualizar", que desaparece): si la persona ya se está moviendo por las
-    // pestañas, los mosaicos o las filas, se le deja donde está y no se le regresa arriba.
+    // Al entrar, el foco va a "Ver ahora". Cuando terminan de llegar las listas solo se vuelve a poner ahí si la
+    // persona todavía no usa el control o si nada tiene el foco (por ejemplo, estaba en "Actualizar", que
+    // desaparece): si ya se está moviendo por las pestañas, los mosaicos o las filas, se le deja donde está.
     LaunchedEffect(featured != null) {
         withFrameNanos { }
         withFrameNanos { }
-        if (!homeFocused) playFR.tryRequestFocus()
-        com.example.mitvplayer.QaProbe.log("INICIO foco ${if (homeFocused) "se deja donde está" else "a Ver ahora"} (listas ${if (featured != null) "listas" else "cargando"})")
+        val move = !userMoved || !homeFocused
+        if (move) playFR.tryRequestFocus()
+        com.example.mitvplayer.QaProbe.log("INICIO foco ${if (move) "a Ver ahora" else "se deja donde está"} (listas ${if (featured != null) "listas" else "cargando"})")
     }
 
     BackHandler {
@@ -155,7 +161,15 @@ fun HomeScreen(vm: AppViewModel) {
         }
     }
 
-    AppBackground(dim = 0.55f, modifier = Modifier.onFocusChanged { homeFocused = it.hasFocus }) {
+    AppBackground(
+        dim = 0.55f,
+        modifier = Modifier
+            .onFocusChanged { homeFocused = it.hasFocus }
+            .onPreviewKeyEvent {
+                if (it.type == KeyEventType.KeyDown) userMoved = true
+                false
+            }
+    ) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -248,7 +262,7 @@ fun HomeScreen(vm: AppViewModel) {
             }
             Spacer(Modifier.height(30.dp))
         }
-        UltraTopBar(vm = vm, active = UltraTab.HOME, onActive = {
+        UltraTopBar(vm = vm, active = UltraTab.HOME, downTarget = playFR, onActive = {
             scope.launch { scroll.animateScrollTo(0) }
             playFR.tryRequestFocus()
         })
