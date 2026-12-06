@@ -94,6 +94,8 @@ fun UltraTopBar(
      * nada abajo y el foco se quedaba atrapado en las pestañas.
      */
     downTarget: FocusRequester? = null,
+    /** Se pega a la pestaña de la pantalla actual, para que ▲ desde el contenido llegue a la barra. */
+    activeRequester: FocusRequester? = null,
     onActive: () -> Unit = {}
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -124,7 +126,12 @@ fun UltraTopBar(
         Spacer(Modifier.width(22.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             tabs.forEach { (tab, label) ->
-                TopTab(label = label, active = tab == active, downTarget = downTarget) {
+                TopTab(
+                    label = label,
+                    active = tab == active,
+                    downTarget = downTarget,
+                    requester = if (tab == active) activeRequester else null
+                ) {
                     when {
                         tab == UltraTab.MORE -> showMore = true
                         tab == active -> onActive()
@@ -165,11 +172,18 @@ fun UltraTopBar(
 }
 
 @Composable
-private fun TopTab(label: String, active: Boolean, downTarget: FocusRequester?, onClick: () -> Unit) {
+private fun TopTab(
+    label: String,
+    active: Boolean,
+    downTarget: FocusRequester?,
+    requester: FocusRequester?,
+    onClick: () -> Unit
+) {
     var focused by remember { mutableStateOf(false) }
     val shape = SlantShape(6.dp)
     Box(
         modifier = Modifier
+            .then(if (requester != null) Modifier.focusRequester(requester) else Modifier)
             .then(if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .shadow(if (active || focused) 10.dp else 0.dp, shape, ambientColor = AccentColor, spotColor = AccentColor)

@@ -1,5 +1,6 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -90,6 +91,8 @@ fun HomeScreen(vm: AppViewModel) {
     val scope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     val playFR = remember { FocusRequester() }
+    /** Pestaña "Inicio" de la barra de arriba: a donde lleva ▲ desde lo destacado y el canal en vivo. */
+    val tabsFR = remember { FocusRequester() }
     var playFocused by remember { mutableStateOf(false) }
     var confirmExit by remember { mutableStateOf(false) }
     /** Algo del inicio (pestañas, mosaicos o filas) tiene el foco. */
@@ -197,6 +200,9 @@ fun HomeScreen(vm: AppViewModel) {
                     modifier = Modifier
                         .weight(1.53f)
                         .fillMaxHeight()
+                        // ▲ desde los botones de lo destacado sube a la barra de arriba (la barra va encima del
+                        // contenido y sin esto ▲ no la encontraba).
+                        .focusProperties { up = tabsFR }
                 )
                 Column(
                     Modifier
@@ -211,6 +217,7 @@ fun HomeScreen(vm: AppViewModel) {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
+                            .focusProperties { up = tabsFR }
                     ) {
                         val index = liveList.indexOfFirst { it.id == liveChannel?.id }.coerceAtLeast(0)
                         if (liveChannel != null) vm.playLive(context, liveList, index)
@@ -262,7 +269,7 @@ fun HomeScreen(vm: AppViewModel) {
             }
             Spacer(Modifier.height(30.dp))
         }
-        UltraTopBar(vm = vm, active = UltraTab.HOME, downTarget = playFR, onActive = {
+        UltraTopBar(vm = vm, active = UltraTab.HOME, downTarget = playFR, activeRequester = tabsFR, onActive = {
             scope.launch { scroll.animateScrollTo(0) }
             playFR.tryRequestFocus()
         })

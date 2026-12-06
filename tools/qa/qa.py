@@ -745,7 +745,7 @@ def home_free():
         return
     time.sleep(1.0)
     path = [f"al entrar: {focused_label()}"]
-    for key, name in ((UP, "▲"), (RIGHT, "▶"), (DOWN, "▼"), (DOWN, "▼")):
+    for key, name in ((UP, "▲"), (RIGHT, "▶"), (RIGHT, "▶"), (DOWN, "▼"), (DOWN, "▼"), (DOWN, "▼")):
         keys(key, wait=0.7)
         path.append(f"{name} {focused_label()}")
     before = focused_label()
@@ -758,7 +758,8 @@ def home_free():
     time.sleep(3)
     after = focused_label()
     moves = []
-    for key, name in ((DOWN, "▼"), (DOWN, "▼"), (DOWN, "▼"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (RIGHT, "▶"), (DOWN, "▼")):
+    for key, name in ((DOWN, "▼"), (DOWN, "▼"), (DOWN, "▼"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (UP, "▲"), (UP, "▲"),
+                      (RIGHT, "▶"), (DOWN, "▼")):
         keys(key, wait=0.8)
         moves.append(f"{name} {focused_label()}")
     shot("inicio_libre")
@@ -772,6 +773,9 @@ def home_free():
     log("OK" if distinct >= 4 else "FALLO", f"Inicio libre: el foco recorrió {distinct} lugares distintos con ▲▼▶")
     tabs = ("INICIO", "EN VIVO", "PELÍCULAS", "SERIES", "BUSCAR", "MÁS")
     on_tab = lambda m: m.split(' ', 1)[1].strip() in tabs
+    reached = [m for m in path + moves if m.startswith("▲") and on_tab(m)]
+    log("OK" if reached else "FALLO", "Inicio libre: ▲ desde el contenido llega a las pestañas de arriba: " +
+        (" · ".join(reached)[:200] or "nunca llegó"))
     # Desde las pestañas, ▼ tiene que bajar al contenido (no quedarse en la barra).
     from_tab_down = [path[i] for i in range(1, len(path)) if path[i].startswith("▼") and on_tab(path[i - 1]) if i - 1 > 0]
     left_tabs = any(not on_tab(p) for p in from_tab_down) or not from_tab_down
